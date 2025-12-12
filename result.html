@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Prediction Result</h2>
+
+<p style="font-size: 18px;">
+    {{ icon }} Prediction: <strong>{{ prediction_label }}</strong>
+</p>
+<p>
+    Estimated fraud probability:
+    <strong>{{ probability }}</strong>
+</p>
+
+<a href="/" class="btn">Back to Form</a>
+
+{% endblock %}

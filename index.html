@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Enter Transaction Details</h2>
+
+<p class="muted">
+    Model status: <strong>{{ model_status }}</strong><br>
+    This UI predicts whether a single credit card transaction is
+    <strong>fraudulent</strong> or <strong>legitimate</strong>.
+    Fields V1–V28 are anonymized PCA features from the original dataset.
+    You can leave them as 0 if you just want to test quickly.
+</p>
+
+<form action="/predict" method="post">
+    <div class="grid">
+        <div>
+            <label for="Time">Time</label>
+            <input type="number" step="any" name="Time" id="Time" value="0">
+        </div>
+        <div>
+            <label for="Amount">Amount</label>
+            <input type="number" step="any" name="Amount" id="Amount" value="0">
+        </div>
+
+        {% for i in range(1, 29) %}
+        <div>
+            <label for="V{{ i }}">V{{ i }}</label>
+            <input type="number" step="any" name="V{{ i }}" id="V{{ i }}" value="0">
+        </div>
+        {% endfor %}
+    </div>
+
+    <br>
+    <button type="submit" class="btn">Predict</button>
+</form>
+
+{% endblock %}

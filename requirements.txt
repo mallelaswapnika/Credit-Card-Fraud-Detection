@@ -1,0 +1,6 @@
+flask
+streamlit
+pandas
+numpy
+scikit-learn
+imblearn
